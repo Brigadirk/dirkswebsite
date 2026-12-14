@@ -11,17 +11,19 @@ import {
 
 const posts = sortDeutschlandPosts(await getCollection('deutschland'));
 const renderedPosts = await Promise.all(
-	posts.map(async (post) => ({
-		post,
-		Content: (await render(post)).Content,
-	})),
+	posts.map(async (post) => {
+		const { Content, remarkPluginFrontmatter } = await render(post);
+		return { post, Content, hasMath: remarkPluginFrontmatter.hasMath === true };
+	}),
 );
+const anyMath = renderedPosts.some((entry) => entry.hasMath);
 ---
 
 <TranscriptPost
 	title="All"
 	description="David Deutsch interviews, articles, radio, podcasts, lectures, and transcripts in sequence."
 	pubDate={posts[0]?.data.pubDate ?? new Date()}
+	math={anyMath}
 >
 	<a class="markdown-download" href="/deutschland/all.md" download="deutschland-complete-sequence.md">
 		Markdown

@@ -2,12 +2,12 @@
 import type { CollectionEntry } from 'astro:content';
 import Layout from './Layout.astro';
 import FormattedDate from '../components/FormattedDate.astro';
-type Props = CollectionEntry<'blog'>['data'];
+type Props = CollectionEntry<'blog'>['data'] & { math?: boolean };
 
-const { title, description, pubDate, updatedDate } = Astro.props;
+const { title, description, pubDate, updatedDate, math } = Astro.props;
 ---
 
-<Layout title={title} description={description}>
+<Layout title={title} description={description} math={math}>
   <article class="prose prose-lg prose-bauhaus max-w-none">
     <!-- Article header -->
     <header class="mb-12 relative">

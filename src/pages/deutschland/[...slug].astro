@@ -14,10 +14,10 @@ export async function getStaticPaths() {
 type Props = CollectionEntry<'deutschland'>;
 
 const post = Astro.props;
-const { Content } = await render(post);
+const { Content, remarkPluginFrontmatter } = await render(post);
 ---
 
-<TranscriptPost {...post.data}>
+<TranscriptPost {...post.data} math={remarkPluginFrontmatter.hasMath === true}>
 	<Content />
 	<a class="markdown-download" href={`/deutschland/${post.id}.md`} download={markdownFilenameForPost(post)}>
 		Markdown

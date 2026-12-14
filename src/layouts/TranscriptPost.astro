@@ -3,13 +3,13 @@ import type { CollectionEntry } from 'astro:content';
 import Layout from './Layout.astro';
 import { titleParts } from '../lib/deutschland';
 
-type Props = CollectionEntry<'deutschland'>['data'];
+type Props = CollectionEntry<'deutschland'>['data'] & { math?: boolean };
 
-const { title, description, pubDate } = Astro.props;
+const { title, description, pubDate, math } = Astro.props;
 const parts = titleParts(title, pubDate);
 ---
 
-<Layout title={title} description={description}>
+<Layout title={title} description={description} math={math}>
   <article class="transcript-post max-w-none">
     <header class="mb-8">
       <h1 class="transcript-title text-4xl md:text-5xl font-bold mb-4 text-bauhaus-cream leading-tight tracking-tight">

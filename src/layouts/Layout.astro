@@ -1,21 +1,24 @@
 ---
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
-import 'katex/dist/katex.min.css';
+// Loaded only on pages whose content has math (see src/lib/remark-has-math.mjs).
+import katexCss from 'katex/dist/katex.min.css?url';
 
 interface Props {
   title: string;
   description: string;
   image?: any;
+  math?: boolean;
 }
 
-const { title, description, image } = Astro.props;
+const { title, description, image, math = false } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en" class="dark">
   <head>
     <BaseHead title={title} description={description} image={image} />
+    {math && <link rel="stylesheet" href={katexCss} />}
     <script is:inline>
       // Bauhaus is dark by default - only change if explicitly set
       const theme = (() => {

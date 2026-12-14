@@ -7,12 +7,13 @@ import react from '@astrojs/react';
 import { defineConfig } from 'astro/config';
 import rehypeKatex from 'rehype-katex';
 import remarkMath from 'remark-math';
+import remarkHasMath from './src/lib/remark-has-math.mjs';
 
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://dirkswebsite.nl',
 	markdown: {
-		remarkPlugins: [remarkMath],
+		remarkPlugins: [remarkMath, remarkHasMath],
 		rehypePlugins: [rehypeKatex],
 	},
 	integrations: [
