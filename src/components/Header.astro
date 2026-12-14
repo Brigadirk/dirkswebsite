@@ -5,9 +5,9 @@ import ThemeToggle from './ThemeToggle.astro';
 
 <header class="sticky top-0 z-50 bg-bauhaus-black/95 backdrop-blur-md border-b border-sky-400/50">
   <nav class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex justify-between items-center h-20">
+    <div class="flex flex-wrap justify-between items-center pt-3 md:h-20 md:flex-nowrap md:pt-0">
       <!-- Logo with cross accent -->
-      <div class="flex items-center gap-4">
+      <div class="flex items-center gap-2 sm:gap-4">
         <button
           id="close-content"
           class="header-ape-button transition-opacity duration-300 hover:opacity-75"
@@ -17,28 +17,28 @@ import ThemeToggle from './ThemeToggle.astro';
         </button>
         <a
           href="/"
-          class="text-2xl font-bold tracking-tight text-bauhaus-cream hover:text-bauhaus-yellow transition-colors duration-300"
+          class="text-lg min-[360px]:text-xl sm:text-2xl font-bold tracking-tight text-bauhaus-cream hover:text-bauhaus-yellow transition-colors duration-300"
         >
           {SITE_TITLE}
         </a>
       </div>
 
-      <!-- Navigation -->
-      <div class="flex items-center gap-8">
-        <div class="hidden md:flex items-center gap-6">
+      <!-- On phones the links share a row below the title and theme controls. -->
+      <div class="contents md:flex md:items-center md:gap-8">
+        <div class="order-last flex basis-full items-center gap-6 pl-12 sm:pl-14 md:order-none md:basis-auto md:pl-0">
           <a
             href="/about"
-            class="relative text-bauhaus-cream/80 hover:text-bauhaus-yellow font-medium tracking-wide transition-colors duration-300 group"
+            class="relative py-2.5 md:py-0 text-bauhaus-cream/80 hover:text-bauhaus-yellow font-medium tracking-wide transition-colors duration-300 group"
           >
             About
-            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-bauhaus-yellow transition-all duration-300 group-hover:w-full"></span>
+            <span class="absolute bottom-1 md:-bottom-1 left-0 w-0 h-0.5 bg-bauhaus-yellow transition-all duration-300 group-hover:w-full"></span>
           </a>
           <a
             href="/deutschland"
-            class="relative text-bauhaus-cream/80 hover:text-bauhaus-yellow font-medium tracking-wide transition-colors duration-300 group"
+            class="relative py-2.5 md:py-0 text-bauhaus-cream/80 hover:text-bauhaus-yellow font-medium tracking-wide transition-colors duration-300 group"
           >
             Deutschland
-            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-bauhaus-yellow transition-all duration-300 group-hover:w-full"></span>
+            <span class="absolute bottom-1 md:-bottom-1 left-0 w-0 h-0.5 bg-bauhaus-yellow transition-all duration-300 group-hover:w-full"></span>
           </a>
         </div>
 
