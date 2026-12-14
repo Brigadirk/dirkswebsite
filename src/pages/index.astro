@@ -1,7 +1,5 @@
 ---
 import { getCollection } from 'astro:content';
-import { Image } from 'astro:assets';
-import poster from '../assets/dirks-website-wide.png';
 import Layout from '../layouts/Layout.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
@@ -13,23 +11,6 @@ const posts = (await getCollection('blog')).sort(
 ---
 
 <Layout title={SITE_TITLE} description={SITE_DESCRIPTION}>
-  <a
-    href="/dirks-website-poster.jpg"
-    class="block -mt-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bauhaus-red"
-  >
-    <Image
-      src={poster}
-      alt="View the full Dirk’s Website poster with Dirk in five roles"
-      widths={[480, 848, 1280, 1696]}
-      sizes="(min-width: 1024px) 832px, (min-width: 896px) 848px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
-      format="webp"
-      quality={88}
-      loading="eager"
-      fetchpriority="high"
-      class="block w-full h-auto"
-    />
-  </a>
-
   <!-- Blog posts grid -->
   <div class="space-y-0">
     {posts.map((post, index) => (
