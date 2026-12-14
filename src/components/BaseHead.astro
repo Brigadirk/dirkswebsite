@@ -11,11 +11,13 @@ interface Props {
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const defaultImage = '/dirks-website-1200x630.jpg';
+const posterAlt = "Dirk’s Website, a vintage movie poster starring Dirk as a philosopher, writer, doctor, pilot and astronomer.";
 
 const {
 	title,
 	description,
-	image = '/chimpanzee-anatomy-lesson-dirks-website-wordart-90s.png',
+	image = defaultImage,
 } = Astro.props;
 ---
 
@@ -55,6 +57,13 @@ const {
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={new URL(image, Astro.site)} />
+{image === defaultImage && (
+	<>
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content={posterAlt} />
+	</>
+)}
 
 <!-- Twitter -->
 <meta property="twitter:card" content="summary_large_image" />
@@ -62,3 +71,4 @@ const {
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
 <meta property="twitter:image" content={new URL(image, Astro.site)} />
+{image === defaultImage && <meta property="twitter:image:alt" content={posterAlt} />}
