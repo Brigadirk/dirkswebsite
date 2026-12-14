@@ -3,126 +3,110 @@ import { SITE_TITLE } from '../consts';
 import ThemeToggle from './ThemeToggle.astro';
 ---
 
-<header class="sticky top-0 z-50 bg-bauhaus-black/95 backdrop-blur-md border-b border-sky-400/50">
-  <nav class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex flex-wrap justify-between items-center pt-3 md:h-20 md:flex-nowrap md:pt-0">
-      <!-- Logo with cross accent -->
-      <div class="flex items-center gap-2 sm:gap-4">
-        <button
-          id="close-content"
-          class="header-ape-button transition-opacity duration-300 hover:opacity-75"
-          aria-label="Close content"
-        >
-          <img src="/ape-hat-logo-128.webp" alt="" width="40" height="40" class="header-ape-logo" />
-        </button>
-        <a
-          href="/"
-          class="text-lg min-[360px]:text-xl sm:text-2xl font-bold tracking-tight text-bauhaus-cream hover:text-bauhaus-yellow transition-colors duration-300"
-        >
-          {SITE_TITLE}
-        </a>
-      </div>
-
-      <!-- On phones the links share a row below the title and theme controls. -->
-      <div class="contents md:flex md:items-center md:gap-8">
-        <div class="order-last flex basis-full items-center gap-6 pl-12 sm:pl-14 md:order-none md:basis-auto md:pl-0">
-          <a
-            href="/about"
-            class="relative py-2.5 md:py-0 text-bauhaus-cream/80 hover:text-bauhaus-yellow font-medium tracking-wide transition-colors duration-300 group"
-          >
-            About
-            <span class="absolute bottom-1 md:-bottom-1 left-0 w-0 h-0.5 bg-bauhaus-yellow transition-all duration-300 group-hover:w-full"></span>
-          </a>
-          <a
-            href="/deutschland"
-            class="relative py-2.5 md:py-0 text-bauhaus-cream/80 hover:text-bauhaus-yellow font-medium tracking-wide transition-colors duration-300 group"
-          >
-            Deutschland
-            <span class="absolute bottom-1 md:-bottom-1 left-0 w-0 h-0.5 bg-bauhaus-yellow transition-all duration-300 group-hover:w-full"></span>
-          </a>
-        </div>
-
-        <!-- Separator -->
-        <div class="hidden md:block w-px h-6 bg-bauhaus-steel"></div>
-
-        <ThemeToggle />
-      </div>
+<header class="masthead">
+  <div class="brand">
+    <button id="close-content" type="button" class="seal" aria-label="Close content">
+      <img src="/ape-hat-logo-128.webp" alt="" width="128" height="128" />
+    </button>
+    <a href="/" class="name">{SITE_TITLE.replace("'", "’")}</a>
+  </div>
+  <nav aria-label="Main">
+    <div class="links">
+      <a href="/about/">About</a>
+      <a href="/deutschland/">Deutschland</a>
     </div>
+    <ThemeToggle />
   </nav>
 </header>
 
-<!-- Light mode styles -->
+<script>
+  document.getElementById('close-content')?.addEventListener('click', () => {
+    document.body.classList.add('content-hidden');
+  });
+</script>
+
 <style>
-  :global(.light) header {
-    @apply bg-bauhaus-cream/95;
-    border-color: rgb(56 189 248 / 0.5) !important;
-  }
-
-  :global(.light) header a {
-    @apply text-bauhaus-black;
-  }
-
-  :global(.light) header a:hover {
-    color: #b91c1c;
-  }
-
-  :global(.light) header nav > div > div:last-child > div:first-child a span {
-    background-color: #b91c1c;
-  }
-
-  /* Gay mode styles */
-  :global(.gay) header {
-    background: linear-gradient(90deg, rgba(255,105,180,0.95), rgba(255,215,0,0.95), rgba(155,89,182,0.95));
-    border-color: #FFD700;
-  }
-
-  :global(.gay) header a {
-    @apply text-white;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-  }
-
-  :global(.gay) header a:hover {
-    @apply text-yellow-200;
-  }
-
-  .header-ape-button {
-    width: 2.5rem;
-    height: 2.5rem;
-    display: inline-flex;
+  .masthead {
+    display: flex;
     align-items: center;
-    justify-content: center;
-    flex: 0 0 auto;
+    justify-content: space-between;
+    position: relative;
+    gap: 15px;
+    padding: clamp(28px, 4.2vw, 58px) 0 34px;
+    border-bottom: 3px solid var(--ink);
   }
 
-  .header-ape-logo {
-    width: 2.5rem;
-    height: 2.5rem;
-    display: block;
-    object-fit: contain;
+  .masthead::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -8px;
+    height: 1px;
+    background: var(--ink);
   }
 
-  :global(.gay) #close-content {
-    animation: sparkle 1s ease-in-out infinite;
+  .brand, nav, .links {
+    display: flex;
+    align-items: center;
   }
 
-  @keyframes sparkle {
-    0%, 100% { transform: scale(1) rotate(0deg); }
-    50% { transform: scale(1.15) rotate(8deg); }
+  .brand { gap: 16px; }
+  .seal {
+    position: relative;
+    width: clamp(49px, 5.1vw, 65px);
+    aspect-ratio: 1;
+    flex-shrink: 0;
+    overflow: hidden;
+    border: 2px solid #201811;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  .seal img {
+    width: 113%;
+    max-width: none;
+    height: auto;
+    position: absolute;
+    top: 3%;
+    left: -6%;
+  }
+
+  .name {
+    color: var(--red);
+    font: 400 clamp(35px, 4vw, 48px)/1.16 Anton, sans-serif;
+    white-space: nowrap;
+    text-transform: uppercase;
+    letter-spacing: .002em;
+    transform: skew(-9deg) rotate(-3deg) translateY(-2px);
+    text-shadow: .045em .054em var(--shadow);
+  }
+
+  nav { gap: 26px; font-size: 17px; font-weight: 650; letter-spacing: -.01em; }
+  .links { gap: 30px; }
+  .links a { padding: 9px 0; }
+  .links a:hover { color: var(--hover); }
+
+  @media (max-width: 930px) {
+    nav { gap: 15px; font-size: 16px; }
+    .links { gap: 20px; }
+  }
+
+  @media (max-width: 740px) {
+    .masthead {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px 0;
+      padding: 24px 0 5px;
+    }
+    nav { display: contents; }
+    .links { grid-row: 2; grid-column: span 2; gap: 24px; }
+    .brand { gap: 12px; }
+    .seal { width: 44px; }
+    .name { font-size: clamp(26px, 8.2vw, 38px); }
+  }
+
+  @media (max-width: 369px) {
+    .name { font-size: 7.7vw; }
+    .seal { width: 36px; }
+    .brand { gap: 9px; }
   }
 </style>
-
-<script>
-  function setupCloseButton() {
-    const closeButton = document.getElementById('close-content');
-
-    if (closeButton) {
-      closeButton.addEventListener('click', () => {
-        document.body.classList.add('content-hidden');
-        closeButton.style.display = 'none';
-      });
-    }
-  }
-
-  setupCloseButton();
-  document.addEventListener('astro:after-swap', setupCloseButton);
-</script>

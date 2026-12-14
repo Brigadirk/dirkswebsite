@@ -1,127 +1,85 @@
----
-// Theme toggle buttons: Dark / Light / Gay
----
-
-<div class="flex items-center gap-2">
-  <!-- Dark/Light toggle -->
-  <button
-    id="theme-toggle"
-    type="button"
-    class="relative w-10 h-10 flex items-center justify-center group"
-    aria-label="Toggle dark/light theme"
-  >
-    <div class="absolute inset-0 border-2 border-bauhaus-steel group-hover:border-bauhaus-red transition-all duration-300"></div>
-
-    <!-- Sun icon (shown in dark mode) -->
-    <svg
-      class="w-5 h-5 sun-icon hidden dark:block text-bauhaus-cream relative z-10"
-      fill="currentColor"
-      viewBox="0 0 20 20"
-    >
-      <path
-        fill-rule="evenodd"
-        d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"
-        clip-rule="evenodd"
-      ></path>
+<div class="controls">
+  <button id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+    <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M21.7 14.28a10.02 10.02 0 0 1-12-12 10.02 10.02 0 1 0 12 12Z" />
     </svg>
-
-    <!-- Moon icon (shown in light mode) -->
-    <svg
-      class="w-5 h-5 moon-icon block dark:hidden text-bauhaus-black relative z-10"
-      fill="currentColor"
-      viewBox="0 0 20 20"
-    >
-      <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+    <svg class="sun" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <circle cx="12" cy="12" r="5" />
+      <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
     </svg>
   </button>
-
-  <!-- Gay mode toggle -->
-  <button
-    id="gay-toggle"
-    type="button"
-    class="relative w-10 h-10 flex items-center justify-center group overflow-hidden"
-    aria-label="Toggle gay mode"
-  >
-    <div class="absolute inset-0 border-2 border-bauhaus-steel group-hover:border-gay-pink transition-all duration-300"></div>
-    <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-r from-red-500 via-yellow-500 via-green-500 via-blue-500 to-purple-500"></div>
-
-    <!-- Rainbow heart -->
-    <svg
-      class="w-5 h-5 relative z-10 text-bauhaus-cream"
-      fill="currentColor"
-      viewBox="0 0 20 20"
-    >
-      <path
-        fill-rule="evenodd"
-        d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z"
-        clip-rule="evenodd"
-      />
+  <button id="gay-toggle" type="button" aria-label="Gay mode" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 21.3 3.2 12.6C-2.6 6.7 5.5-1.1 11 4.5l1 1.1 1-1.1c5.5-5.6 13.6 2.2 7.8 8.1Z" />
     </svg>
   </button>
-
 </div>
 
 <script>
-  function setupThemeToggle() {
-    const themeButton = document.getElementById('theme-toggle');
-    const gayButton = document.getElementById('gay-toggle');
+  const mode = document.getElementById('theme-toggle')!;
+  const heart = document.getElementById('gay-toggle')!;
+  const root = document.documentElement;
+  let base = root.classList.contains('dark') ? 'dark' : 'light';
 
-    function setTheme(theme: string) {
-      const html = document.documentElement;
-      html.classList.remove('dark', 'light', 'gay');
-      html.classList.add(theme);
+  function reflectTheme() {
+    mode.setAttribute('aria-pressed', String(root.classList.contains('dark')));
+    heart.setAttribute('aria-pressed', String(root.classList.contains('gay')));
+  }
+
+  function applyTheme(theme: string) {
+    root.classList.remove('dark', 'light', 'gay');
+    root.classList.add(theme);
+    reflectTheme();
+    try {
       localStorage.setItem('theme', theme);
-    }
-
-    if (themeButton) {
-      themeButton.addEventListener('click', () => {
-        const html = document.documentElement;
-
-        // If in special mode, exit to dark
-        if (html.classList.contains('gay')) {
-          setTheme('dark');
-          return;
-        }
-
-        const isDark = html.classList.contains('dark');
-        setTheme(isDark ? 'light' : 'dark');
-      });
-    }
-
-    if (gayButton) {
-      gayButton.addEventListener('click', () => {
-        const html = document.documentElement;
-        const isGay = html.classList.contains('gay');
-        setTheme(isGay ? 'dark' : 'gay');
-      });
+    } catch {
+      // The toggle still works with storage disabled.
     }
   }
 
-  // Run on initial load
-  setupThemeToggle();
-
-  // Re-run after Astro page transitions
-  document.addEventListener('astro:after-swap', setupThemeToggle);
+  reflectTheme();
+  mode.addEventListener('click', () => {
+    base = root.classList.contains('dark') ? 'light' : 'dark';
+    applyTheme(base);
+  });
+  heart.addEventListener('click', () => applyTheme(root.classList.contains('gay') ? base : 'gay'));
 </script>
 
 <style>
-  :global(.light) #theme-toggle div:first-child {
-    @apply border-bauhaus-charcoal/30;
+  .controls {
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-left: 14px;
+    gap: 2px;
   }
-
-  :global(.light) #gay-toggle div:first-child {
-    @apply border-bauhaus-charcoal/30;
+  .controls::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 1px;
+    height: 20px;
+    background: var(--line);
   }
-
-  :global(.gay) #gay-toggle div:first-child {
-    @apply border-gay-pink;
+  button { width: 40px; height: 44px; display: grid; place-items: center; }
+  button:hover { color: var(--hover); }
+  svg { width: 22px; height: 22px; }
+  #gay-toggle { color: var(--red); }
+  #gay-toggle:hover svg { transform: scale(1.13); }
+  :global(.gay) #gay-toggle {
+    background: linear-gradient(90deg, #f65c6788, #f2d47088, #73dbdd88, #c188ff88);
+    border-radius: 50%;
   }
+  .sun, :global(.dark) .moon { display: none; }
+  :global(.dark) .sun { display: block; }
 
-  :global(.gay) #gay-toggle div:nth-child(2) {
-    @apply opacity-100;
+  @media (max-width: 740px) {
+    .controls { padding: 0; gap: 1px; margin-right: -7px; }
+    .controls::before { display: none; }
+    button { width: 38px; }
+    svg { width: 20px; height: 20px; }
   }
-
-  :global(.gay) #gay-toggle svg {
-    @apply text-white;
+  @media (max-width: 369px) {
+    button { width: 34px; }
   }
 </style>

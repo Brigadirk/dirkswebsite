@@ -8,12 +8,7 @@ const posts = sortDeutschlandPosts(await getCollection('deutschland'));
 ---
 
 <Layout title={`Deutschland | ${SITE_TITLE}`} description={SITE_DESCRIPTION}>
-  <section class="mb-10">
-    <h1 class="text-5xl md:text-7xl font-bold text-bauhaus-cream tracking-tighter mb-4">
-      Deutschland
-    </h1>
-    <div class="h-1 w-48 bg-sky-400"></div>
-  </section>
+  <h1 class="headline">Deutschland</h1>
 
   <p class="deutschland-intro">
     I like the work of David Deutsch. Aside from his excellent books "The Beginning of Infinity" and
@@ -70,7 +65,7 @@ const posts = sortDeutschlandPosts(await getCollection('deutschland'));
     </p>
   </section>
 
-  <ol class="deutschland-list" id="deutschland-posts">
+  <ol class="archive-list" id="deutschland-posts">
     <li class="featured">
       <a href="/deutschland/all/">
         <span>All</span>
@@ -81,7 +76,6 @@ const posts = sortDeutschlandPosts(await getCollection('deutschland'));
       <li data-search-post={post.id}>
         <a href={`/deutschland/${post.id}/`}>
           <time datetime={formatDate(post.data.pubDate)}>{formatDate(post.data.pubDate)}</time>
-          <span>-</span>
           <span>{titleWithoutDate(post.data.title)}</span>
         </a>
         <span class="deutschland-search-match" hidden></span>
@@ -280,249 +274,74 @@ const posts = sortDeutschlandPosts(await getCollection('deutschland'));
 <style>
   .deutschland-intro {
     max-width: 46rem;
-    margin: -1.35rem 0 1.75rem;
-    color: rgb(245 241 226 / 0.78);
-    font-size: 0.98rem;
+    margin-top: 1.4rem;
+    color: var(--sub);
+    font-size: 1.025rem;
     line-height: 1.65;
   }
-
-  .deutschland-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .deutschland-coverage {
-    margin-top: -1rem;
-  }
-
-  .deutschland-search {
-    max-width: 46rem;
-    margin-bottom: 2rem;
-  }
-
+  .deutschland-coverage { margin-top: .75rem; }
+  .deutschland-search { max-width: 46rem; margin-block: 2rem; }
   .deutschland-search label {
     display: block;
-    margin-bottom: 0.55rem;
-    color: rgb(245 241 226);
-    font-size: 0.9rem;
+    margin-bottom: .65rem;
+    font-size: .96rem;
     font-weight: 700;
-    letter-spacing: 0.025em;
   }
-
-  .deutschland-search-field {
-    position: relative;
-  }
-
+  .deutschland-search-field { position: relative; }
   .deutschland-search input {
     width: 100%;
-    border: 1px solid rgb(56 189 248 / 0.42);
-    border-bottom-width: 3px;
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
     border-radius: 0;
-    padding: 0.8rem 4.25rem 0.75rem 0.9rem;
-    background: rgb(245 241 226 / 0.055);
-    color: rgb(245 241 226);
-    font: inherit;
+    padding: .8rem 4rem .8rem .9rem;
+    background: var(--wash);
     line-height: 1.35;
-    transition: border-color 160ms ease, background-color 160ms ease;
+    text-overflow: ellipsis;
   }
-
-  .deutschland-search input::placeholder {
-    color: rgb(245 241 226 / 0.42);
-  }
-
-  .deutschland-search input:focus {
-    border-color: #38bdf8;
-    outline: 2px solid rgb(56 189 248 / 0.28);
-    outline-offset: 2px;
-    background: rgb(245 241 226 / 0.075);
-  }
-
-  .deutschland-search input::-webkit-search-cancel-button {
-    display: none;
-  }
-
+  .deutschland-search input::placeholder { color: var(--sub); }
+  .deutschland-search input::-webkit-search-cancel-button { display: none; }
   .deutschland-search-clear {
     position: absolute;
-    top: 50%;
-    right: 0.85rem;
-    transform: translateY(-50%);
-    border: 0;
-    padding: 0.2rem;
-    background: transparent;
-    color: #ef4444;
-    font: inherit;
-    font-size: 0.78rem;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    padding-inline: .8rem;
+    color: var(--accent);
     font-weight: 700;
-    cursor: pointer;
+    font-size: .9rem;
   }
-
-  .deutschland-search-clear:hover {
-    color: #f87171;
-  }
-
   .deutschland-search-meta {
     display: flex;
-    justify-content: space-between;
-    gap: 0.5rem 1.5rem;
-    margin-top: 0.55rem;
-    color: rgb(245 241 226 / 0.55);
-    font-size: 0.78rem;
-    line-height: 1.4;
-  }
-
-  .deutschland-search-meta p {
-    margin: 0;
-  }
-
-  #deutschland-search-status {
-    flex: none;
-    text-align: right;
-  }
-
-  .deutschland-no-results {
-    margin: 1.5rem 0 0;
-    border-left: 3px solid #ef4444;
-    padding: 0.15rem 0 0.15rem 0.85rem;
-    color: rgb(245 241 226 / 0.78);
-  }
-
-  .deutschland-publisher-search {
-    margin: 0.65rem 0 0;
-    color: rgb(245 241 226 / 0.65);
-    font-size: 0.8rem;
-    line-height: 1.4;
-  }
-
-  .deutschland-publisher-search a {
-    color: #38bdf8;
-  }
-
-  .deutschland-publisher-search a:hover {
-    color: #7dd3fc;
-  }
-
-  .deutschland-search-match {
-    color: #ef4444;
-    font-size: 0.75rem;
-    line-height: 1.35;
-  }
-
-  .deutschland-list li + li {
-    margin-top: 0.35rem;
-  }
-
-  .deutschland-list li {
-    display: flex;
     flex-wrap: wrap;
-    gap: 0.35rem 0.7rem;
+    justify-content: space-between;
+    gap: .3rem 1rem;
+    margin-top: .65rem;
+    color: var(--sub);
+    font-size: .85rem;
+    overflow-wrap: anywhere;
+  }
+  #deutschland-search-status { font-weight: 650; }
+  .deutschland-no-results {
+    margin-top: 1rem;
+    border-left: 3px solid var(--accent);
+    padding-left: .8rem;
+  }
+  .deutschland-publisher-search {
+    margin-top: .65rem;
+    color: var(--sub);
+    font-size: .9rem;
+  }
+  .deutschland-publisher-search a { color: var(--accent); text-decoration: underline; }
+  .deutschland-search-match {
+    color: var(--accent);
+    font-size: .81rem;
+    overflow-wrap: anywhere;
+  }
+  .featured {
+    display: flex;
+    justify-content: space-between;
     align-items: baseline;
+    font-weight: 700;
   }
-
-  .deutschland-list .featured {
-    margin-bottom: 1.1rem;
-  }
-
-  .deutschland-list a {
-    display: inline-flex;
-    gap: 0.35rem;
-    align-items: baseline;
-    color: rgb(245 241 226 / 0.86);
-    line-height: 1.35;
-    text-decoration: none;
-    transition: color 160ms ease;
-  }
-
-  .deutschland-list .download-link {
-    color: #ef4444;
-    font-size: 0.82rem;
-  }
-
-  .deutschland-list a:hover {
-    color: #38bdf8;
-  }
-
-  .deutschland-list .download-link:hover {
-    color: #f87171;
-  }
-
-  .deutschland-list time {
-    color: rgb(245 241 226 / 0.55);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-
-  :global(.light) .deutschland-list a {
-    color: #1a1a1a;
-  }
-
-  :global(.light) .deutschland-intro {
-    color: #3f3f3f;
-  }
-
-  :global(.light) .deutschland-list a:hover {
-    color: #0369a1;
-  }
-
-  :global(.light) .deutschland-list .download-link {
-    color: #b91c1c;
-  }
-
-  :global(.light) .deutschland-list .download-link:hover {
-    color: #991b1b;
-  }
-
-  :global(.light) .deutschland-list time {
-    color: #666;
-  }
-
-  :global(.light) .deutschland-search label,
-  :global(.light) .deutschland-search input {
-    color: #1a1a1a;
-  }
-
-  :global(.light) .deutschland-search input {
-    background: rgb(2 132 199 / 0.035);
-  }
-
-  :global(.light) .deutschland-search input::placeholder,
-  :global(.light) .deutschland-search-meta {
-    color: #666;
-  }
-
-  :global(.light) .deutschland-no-results {
-    color: #3f3f3f;
-  }
-
-  :global(.light) .deutschland-publisher-search {
-    color: #555;
-  }
-
-  :global(.light) .deutschland-publisher-search a {
-    color: #0369a1;
-  }
-
-  :global(.light) .deutschland-publisher-search a:hover {
-    color: #075985;
-  }
-
-  :global(.light) .deutschland-search-clear,
-  :global(.light) .deutschland-search-match {
-    color: #b91c1c;
-  }
-
-  :global(.light) .deutschland-search-clear:hover {
-    color: #991b1b;
-  }
-
-  @media (max-width: 40rem) {
-    .deutschland-search-meta {
-      display: block;
-    }
-
-    #deutschland-search-status {
-      margin-top: 0.25rem;
-      text-align: left;
-    }
-  }
+  .featured .download-link { color: var(--accent); font-size: .95rem; }
 </style>
